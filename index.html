@@ -257,7 +257,7 @@ html{scroll-behavior:auto}
 .plan-name{display:inline-flex;align-items:center;gap:8px}
 .confirm-card h4{display:flex;align-items:center;gap:8px}
 </style>
-<!-- AgentReady Local UI v8: minimal + user-chosen emojis ☕️ ✂️ 🏋️‍♂️ 🕰️ 🕸️ 🧠 ⚡️ 🪪 -->
+<!-- AgentReady Local UI v9: minimal + user-chosen emojis; business meta icons kept as SVG tiles -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -359,7 +359,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>The Corner Café</h3>
-          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>10 AM – 11 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Sector 17 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.6</span></div>
+          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>10 AM – 11 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Sector 17 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.6</span></div>
           <ul class="biz-list">
             <li><span>Table for 2–8 guests</span><b>Free booking</b></li>
             <li><span>Weekend brunch</span><b>₹499 / person</b></li>
@@ -378,7 +378,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>Glow Studio Salon</h3>
-          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>10 AM – 8 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Model Town (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.8</span></div>
+          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>10 AM – 8 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Model Town (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.8</span></div>
           <ul class="biz-list">
             <li><span>Haircut + styling</span><b>₹399</b></li>
             <li><span>Beard trim</span><b>₹149</b></li>
@@ -397,7 +397,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>PulseFit Gym</h3>
-          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>6 AM – 10 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Phase 7 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.7</span></div>
+          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>6 AM – 10 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Phase 7 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.7</span></div>
           <ul class="biz-list">
             <li><span>1-day trial</span><b>Free</b></li>
             <li><span>Monthly membership</span><b>₹1,499</b></li>
@@ -688,7 +688,7 @@ function showTyping(side, who){
 }
 
 
-var EMOJI = {cafe:"☕️", salon:"✂️", gym:"🏋️‍♂️", planner:"🧠", clock:"🕰️", network:"🕸️", bolt:"⚡️", id:"🪪"};
+var EMOJI = {cafe:"☕️", salon:"✂️", gym:"🏋️‍♂️", planner:"🧠", network:"🕸️", bolt:"⚡️", id:"🪪"};
 function setShopIcon(key){
   var el = document.getElementById("shopAvatar");
   el.className = "avatar emo ic-" + key;

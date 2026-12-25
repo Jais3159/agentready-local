@@ -1,34 +1,30 @@
-# Step 4i — Exact user-chosen emojis
+# Step 4j — Keep business-card meta icons
 
-User asked to use these exact emojis: ☕️ ✂️ 🏋️‍♂️ 🕰️ 🕸️ 🧠 ⚡️ 🪪
-(emoji presentation selectors preserved as given, e.g. ☕️ = U+2615 U+FE0F,
-🏋️‍♂️ = U+1F3CB U+FE0F U+200D U+2642 U+FE0F).
+User screenshot of the business cards with "dont change these": the meta-row
+icons stay exactly as the step4h SVG tiles.
 
-## Mapping
-- ☕️ café — demo business selector, chat shop avatar, Saturday-plan confirmation row
-- ✂️ salon — demo business selector, chat shop avatar, plan confirmation row
-- 🏋️‍♂️ gym — demo business selector, chat shop avatar, plan confirmation row
-- 🕰️ time/hours — opening-hours meta on all 3 business cards
-- 🕸️ network/web — `agent-network.json` file card
-- 🧠 planner/AI — planner chat avatar during Saturday plan + "Ask the planner" eyebrow
-- ⚡️ runtime/actions — `actions.json` and `runtime.js` file cards
-- 🪪 manifest/identity — `agent-manifest.json` file card
-
-Emojis sit in soft tinted minimal tiles (`.emo`, consistent 20/28/38/46px sizes,
-Apple Color Emoji first in font stack so iOS renders its native style).
-Other small icons (pin, star, person, chat, check, gear, shield, swap, reset, logo)
-remain clean SVG. Minimal design, smooth scrolling, demo/planner/consent unchanged.
+## Change (vs step4i)
+- Business-card meta rows (all 3 cards) reverted to step4h SVG tiles:
+  indigo clock (`ic-clock`, #i-clock) for hours, red pin (`ic-pin`, #i-pin)
+  for location, amber star (`ic-star`, #i-star) for rating.
+  (Pin/star were already SVG in step4i; only the 🕰️ hours emoji was reverted.)
+- 🕰️ removed entirely (was only used in the meta row + EMOJI map).
+- User's exact emojis kept everywhere else: ☕️ café, ✂️ salon, 🏋️‍♂️ gym
+  (demo selector, chat avatars, Saturday-plan rows), 🧠 planner,
+  🕸️ network file card, ⚡️ actions/runtime file cards, 🪪 manifest file card.
+- Minimal design, demo/planner/consent, manifest link unchanged.
+  Diff vs step4i: only `index.html` + `CHANGES.md`.
 
 ## Tests
 - JSON valid: manifest, network, links, businesses.
 - `node --check`: runtime.js, site-actions.js, both inline scripts.
-- jsdom drive: selector emojis ☕️/✂️/🏋️‍♂️, hours 🕰️×3, file cards 🪪/🕸️/⚡️/⚡️,
-  salon/gym avatar switching ✂️/🏋️‍♂️, planner avatar 🧠 during plan,
-  plan preset → clash ("5:00 PM is full") + ₹1,800 budget → "Allow all 3 bookings?"
-  consent → Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs and
-  ✂️/☕️/🏋️‍♂️ plan rows. Planner marks key/key-save/input/send + manifest link present.
+- jsdom 21/21 PASS: 3 biz-meta rows with clock/pin/star SVG tiles ×3 each,
+  no 🕰️ anywhere, selector/file/planner emojis present, planner marks
+  key/key-save/input/send + manifest link, plan preset → clash
+  ("5:00 PM is full") + ₹1,800 budget → "Allow all 3 bookings?" consent →
+  Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs.
 - Branding grep clean (data URIs stripped).
 - Caveat: no headless browser here; phone visual not screenshot-verified.
 
 Upload `index.html` + `CHANGES.md` to `Jais3159/agentready-local`, then open
-https://jais3159.github.io/agentready-local/?v=8 to bypass cache.
+https://jais3159.github.io/agentready-local/?v=9 to bypass cache.
