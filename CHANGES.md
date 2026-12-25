@@ -1,30 +1,31 @@
-# UI v3 — Unreal dark immersive redesign (Step 4d)
+# UI v3 smooth — performance pass
 
-Team feedback: previous UI looked almost the same; wanted eye-catching, unreal.
-Full visual redesign, not an animation tweak. Functionality unchanged.
+Same dark immersive design; scroll lag reduced.
 
-## What changed (index.html visual layer only)
-- Dark immersive scene: near-black emerald, glowing gold/emerald orbs,
-  fixed grid + noise, glass panels, neon accents. Dark is the design.
-- Hero full-screen scene: huge type (up to 7.6rem, outline + gradient
-  italic lines), giant outlined AGENTREADY backdrop drifting on scroll,
-  layered 3D photo rotating on scroll, floating glass cards flying apart.
-- Tilted gold marquee tied to scroll; giant outlined scene numbers
-  01/02/03; huge left-aligned headlines; staggered card offsets.
-- Business cards large image-led, dark glass, glow borders, neon badges.
-- Demo dark glass command centre, neon bubbles, ticket-style booking
-  confirmation, dark consent modal. Planner dark glass to match.
-- Cache-bust: meta unreal-v3-2026-12-25; open live site with ?v=3.
+## Audit findings
+- Two scroll engines (v1 + v2) both ran per frame; v2 called
+  getBoundingClientRect() on every animated element every frame.
+- backdrop-filter blur (10–20px) on nav, cards, demo, chat, planner, modal.
+- Fixed orbs with blur(70px), fixed grid/noise layers with mix-blend-mode.
+- Very large layered box-shadows (--shadow 90px blur) on many panels.
+- will-change:transform on many always-present elements.
+- Inlined images without lazy/async decoding hints.
 
-## Preserved
-Saturday demo, single bookings, consent, BYOK planner
-(data-agent-check key/key-save/input/send), manifest link,
-runtime/actions/JSON unchanged, team footer, sample labels, no branding.
-Reduced-motion respected; transform/opacity only; overflow-x clipped.
+## Optimisations
+- One scroll engine: passive listener + single rAF; element geometry cached
+  on load/resize (debounced), zero layout reads during scroll.
+- IntersectionObserver gates work: only near-viewport elements transform;
+  off-screen sections get animation-play-state:paused; will-change only on
+  active elements.
+- Mobile (<=860px): backdrop-filter removed, panels use near-opaque
+  gradients (same look), orbs smaller with blur 22px, shadows reduced,
+  image filters off.
+- Desktop: orb blur 70px -> 34px, smaller orbs, noise blend removed,
+  --shadow reduced, fixed layers GPU-composited + contain:strict.
+- content-visibility:auto on tech/planner/footer.
+- Images: decoding=async, below-hero loading=lazy.
+- Tilt: rect cached on pointerenter, no layout reads on pointermove.
+- Preserved: Saturday demo, consent, planner BYOK marks, manifest link,
+  reduced-motion, no branding.
 
-## Tests
-JSON valid; node --check runtime/actions/all inline scripts;
-jsdom: plan -> clash + ₹1,800 budget -> Allow all 3 -> Saturday plan
-confirmed with 3 ARL IDs; single café -> consent -> confirmed;
-planner marks + manifest present; branding grep clean.
-Caveat: no headless browser here; eyeball phone after upload (?v=3).
+Upload index.html + CHANGES.md, open ?v=4 to bypass cache.
