@@ -1,22 +1,46 @@
-# Step 4b — 3D scroll-driven UI upgrade
+# Step 4c — UI v2: obvious mobile scroll-driven 3D
 
-Team feedback: make it realistic 3D, moving while scrolling. Visual-only upgrade on top of Step 4; all functionality preserved.
+User feedback on v1 (Step 4b): "nothing changed it is still same." Correct on
+a phone: v1 tilt was mouse-only and parallax was a few pixels. v2 makes
+scroll position itself drive large transforms, so every swipe visibly moves
+the scene. Visual-only; all functionality preserved.
 
 ## What changed (index.html only)
-- Scroll progress bar (gold) + nav shrinks/shadows on scroll.
-- Parallax depth: hero photo, floating glass agent cards and hero text move at different speeds; ambient gold/emerald orbs drift behind sections.
-- Scroll reveals: sections/cards rise with a 3D rotateX as they enter view (IntersectionObserver, staggered; safety timeout so content never stays hidden; no-JS stays visible).
-- 3D tilt cards: business, step, file cards and hero visual tilt toward the mouse with a moving glare highlight and layered translateZ depth (image/body/button at different depths). Fine-pointer only — touch devices unaffected.
-- Demo depth: chat panel sits at a slight 3D angle and straightens on hover/focus; sticky on desktop while controls scroll; deeper realistic shadows on panels, bubbles, confirmation card and consent modal.
-- Planner section styled as a glass panel (was plain unstyled HTML) with proper inputs/buttons.
-- Gold strip slightly rotated; tech panel tilted in 3D.
-- Performance: transform/opacity/translate only, rAF-throttled scroll handler, no external libraries. `prefers-reduced-motion` disables parallax/reveals/tilt. Overflow-x clipped; mobile layouts retained.
+- Hero scene transforms over the first viewport of scrolling (`--hp`
+  progress): photo scales/rotates in 3D, headline slides opposite and fades,
+  floating agent cards fly apart in opposite directions with rotation/scale.
+- Animated "Scroll — watch it move" cue in the hero.
+- Business/step/file cards: rotateY +/-36deg + rotateX 17deg + rise 110px +
+  scale .8 to 1 as they enter, staggered, then keep a slight continuous 3D
+  tilt based on position in the viewport while scrolling. Works on touch.
+- Section headings slide/rotate/scale in from alternating sides.
+- Demo: panel and chat scale/rotate in; chat is sticky on mobile too (with
+  scroll room so it visibly pins), bubbles pop in with 3D depth.
+- Gold strip is now a scroll-tied marquee (moves as you scroll, duplicated
+  content for a seamless wrap), tilted -1.1deg.
+- Cache-bust markers: meta agentready-ui-version=3d-v2-2026-12-25 + HTML
+  comment. If the live page still looks old after upload, hard-refresh /
+  reopen — GitHub Pages + phone cache.
+- Performance: transform/opacity only, rAF-throttled, off-screen elements
+  skipped, no external libraries, overflow-x clipped.
+  prefers-reduced-motion disables the v2 engine and transforms.
+  No-JS stays fully visible (transforms only under html.js-3d-v2).
 
 ## Unchanged
-Saturday-plan demo, single bookings, consent modal, Ask-the-planner BYOK chat (`data-agent-check` marks), agent-manifest link, runtime.js, site-actions.js, all JSON. Team footer and sample labelling preserved. No third-party branding.
+Saturday-plan demo, single bookings, consent modal, Ask-the-planner BYOK
+chat (data-agent-check key/key-save/input/send), agent-manifest link,
+runtime.js, site-actions.js, all JSON. Team footer and sample labelling
+preserved. No third-party branding.
 
 ## Tests
-- JSON valid (manifest, network, links, businesses); `node --check` runtime, actions, both inline scripts.
-- jsdom drive: plan preset → clash/budget text → "Allow all 3 bookings?" consent → Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs; single café booking → consent → confirmed ID; planner marks key/key-save/input/send present; manifest link present; all 24 reveal targets revealed.
+- JSON valid (manifest, network, links, businesses); node --check
+  runtime.js, site-actions.js, all 3 inline scripts.
+- jsdom drive: js-3d-v2 active, scroll cue present, strip duplicated
+  (33 items), simulated scroll set --hp/--strip-x and card transforms;
+  plan preset, clash ("5:00 PM is full") + budget (Rs 1,800 / Rs 200 under),
+  "Allow all 3 bookings?" consent, Allow, "Saturday plan confirmed" with
+  ARL-SALON/CAFE/GYM booking IDs; planner marks + manifest link present.
 - Branding grep clean.
-- Caveat: no headless browser in this environment, so phone visual/overflow not screenshot-verified — eyeball live page on phone after upload.
+- Caveat: no headless browser here, so phone visual/overflow not
+  screenshot-verified — eyeball live page on phone after upload, scrolling
+  slowly through hero, cards, demo.
