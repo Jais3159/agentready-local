@@ -253,7 +253,7 @@ html{scroll-behavior:auto}
 .emo.sm{--ic:28px;font-size:19px}
 .emo.lg{--ic:46px;font-size:32px}
 .emo.ic-cafe{background:#fdf0e2}.emo.ic-salon{background:#fdeaf3}.emo.ic-gym{background:#e7f6ec}
-.emo.ic-planner{background:#eceafd}.emo.ic-network{background:#e6f5f2}.emo.ic-bolt{background:#fff6d6}.emo.ic-id{background:#e6f2fd}
+.emo.ic-planner{background:#eceafd}.emo.ic-network{background:#e6f5f2}.emo.ic-bolt{background:#fff6d6}.emo.ic-id{background:#e6f2fd}.emo.ic-run{background:#e8f7ee}
 .plan-name{display:inline-flex;align-items:center;gap:8px}
 .confirm-card h4{display:flex;align-items:center;gap:8px}
 </style>
@@ -560,7 +560,7 @@ html{scroll-behavior:auto}
           <div><code>actions.json</code><p>Callable actions like <span style="font-family:'JetBrains Mono',monospace">book_table</span> with inputs, outputs and consent rules.</p></div>
         </div>
         <div class="file">
-          <span class="file-ic"><span class="emo ic-bolt lg" aria-hidden="true">⚡️</span></span>
+          <span class="file-ic"><span class="emo ic-run lg" aria-hidden="true">▶️</span></span>
           <div><code>runtime.js</code><p>The in-browser agent runtime that answers, checks slots and books — open source.</p></div>
         </div>
       </div>
@@ -688,7 +688,7 @@ function showTyping(side, who){
 }
 
 
-var EMOJI = {cafe:"☕️", salon:"✂️", gym:"🏋️‍♂️", planner:"🧠", network:"🕸️", bolt:"⚡️", id:"🪪"};
+var EMOJI = {cafe:"☕️", salon:"✂️", gym:"🏋️‍♂️", planner:"🧠", network:"🕸️", bolt:"⚡️", id:"🪪", run:"▶️"};
 function setShopIcon(key){
   var el = document.getElementById("shopAvatar");
   el.className = "avatar emo ic-" + key;

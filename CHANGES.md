@@ -1,30 +1,23 @@
-# Step 4j — Keep business-card meta icons
+# Step 4k — Fix duplicate emoji
 
-User screenshot of the business cards with "dont change these": the meta-row
-icons stay exactly as the step4h SVG tiles.
+User spotted the last two tech file cards had the same emoji (⚡️ on both
+`actions.json` and `runtime.js`).
 
-## Change (vs step4i)
-- Business-card meta rows (all 3 cards) reverted to step4h SVG tiles:
-  indigo clock (`ic-clock`, #i-clock) for hours, red pin (`ic-pin`, #i-pin)
-  for location, amber star (`ic-star`, #i-star) for rating.
-  (Pin/star were already SVG in step4i; only the 🕰️ hours emoji was reverted.)
-- 🕰️ removed entirely (was only used in the meta row + EMOJI map).
-- User's exact emojis kept everywhere else: ☕️ café, ✂️ salon, 🏋️‍♂️ gym
-  (demo selector, chat avatars, Saturday-plan rows), 🧠 planner,
-  🕸️ network file card, ⚡️ actions/runtime file cards, 🪪 manifest file card.
-- Minimal design, demo/planner/consent, manifest link unchanged.
-  Diff vs step4i: only `index.html` + `CHANGES.md`.
+Fix (index.html only):
+- `actions.json` keeps ⚡️ (callable actions)
+- `runtime.js` now ▶️ (play/run) with a soft green tint tile (`ic-run`)
+- EMOJI map gains `run:"▶️"` for consistency
 
-## Tests
-- JSON valid: manifest, network, links, businesses.
-- `node --check`: runtime.js, site-actions.js, both inline scripts.
-- jsdom 21/21 PASS: 3 biz-meta rows with clock/pin/star SVG tiles ×3 each,
-  no 🕰️ anywhere, selector/file/planner emojis present, planner marks
-  key/key-save/input/send + manifest link, plan preset → clash
-  ("5:00 PM is full") + ₹1,800 budget → "Allow all 3 bookings?" consent →
-  Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs.
-- Branding grep clean (data URIs stripped).
-- Caveat: no headless browser here; phone visual not screenshot-verified.
+File-card emojis now all distinct:
+🪪 agent-manifest.json · 🕸️ agent-network.json · ⚡️ actions.json · ▶️ runtime.js
 
-Upload `index.html` + `CHANGES.md` to `Jais3159/agentready-local`, then open
-https://jais3159.github.io/agentready-local/?v=9 to bypass cache.
+Checked other groups: demo selector ☕️/✂️/🏋️‍♂️ distinct; business-card meta
+clock/pin/star SVG tiles unchanged (repeated across cards by design, as
+approved); planner 🧠 unchanged. Minimal design, Saturday demo, consent,
+BYOK planner marks and manifest link preserved. No branding.
+
+Tests: JSON valid (4 files); node --check runtime/actions/inline scripts;
+jsdom drive — file cards distinct, plan preset → clash + ₹1,800 budget →
+consent → Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs;
+planner marks + manifest present. Not pushed — parent to upload
+index.html + CHANGES.md, suggest ?v=10 cache-bypass link.
