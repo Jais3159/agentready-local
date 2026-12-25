@@ -2,11 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="agentready-ui-version" content="minimal-v7-ios-icons-2026-12-25">
+<meta name="agentready-ui-version" content="final-minimal-2026-12-25">
+<meta name="description" content="AgentReady Local gives local cafés, salons and gyms a website with a built-in AI agent that other AI agents can discover, ask and book with — after human consent.">
+<meta name="theme-color" content="#0b6b4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgentReady Local — Local shops, ready for AI agents">
+<meta property="og:description" content="One request, three shop agents: plan a Saturday across salon, café and gym, solve the timing clash, consent, and get three booking IDs.">
+<meta property="og:url" content="https://jais3159.github.io/agentready-local/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgentReady Local — Local shops, ready for AI agents">
+<meta name="twitter:description" content="Local shops with built-in AI agents other AI agents can book with, after human consent.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
-<title>AgentReady Local — Sample Website</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b4a'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<title>AgentReady Local — Local shops, ready for AI agents</title>
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -368,7 +377,7 @@ html{scroll-behavior:auto}
             <li><span>Weekend brunch</span><b>₹499 / person</b></li>
             <li><span>Birthday corner</span><b>₹999</b></li>
           </ul>
-          <div class="caps"><code>check_availability</code><code>book_table</code><code>get_menu</code></div>
+          <div class="caps"><code>check_availability</code><code>create_booking</code><code>cancel_booking</code></div>
           <button class="btn" data-talk="cafe">Talk to Agent</button>
         </div>
       </article>
@@ -387,7 +396,7 @@ html{scroll-behavior:auto}
             <li><span>Beard trim</span><b>₹149</b></li>
             <li><span>Facial (45 min)</span><b>₹799</b></li>
           </ul>
-          <div class="caps"><code>check_slots</code><code>book_appointment</code><code>get_prices</code></div>
+          <div class="caps"><code>check_availability</code><code>create_booking</code><code>cancel_booking</code></div>
           <button class="btn" data-talk="salon">Talk to Agent</button>
         </div>
       </article>
@@ -406,7 +415,7 @@ html{scroll-behavior:auto}
             <li><span>Monthly membership</span><b>₹1,499</b></li>
             <li><span>Personal training</span><b>₹6,999 / mo</b></li>
           </ul>
-          <div class="caps"><code>check_trial_slots</code><code>book_trial</code><code>get_plans</code></div>
+          <div class="caps"><code>check_availability</code><code>create_booking</code><code>cancel_booking</code></div>
           <button class="btn" data-talk="gym">Talk to Agent</button>
         </div>
       </article>
@@ -556,11 +565,11 @@ html{scroll-behavior:auto}
         </div>
         <div class="file">
           <span class="file-ic"><span class="emo ic-network lg" aria-hidden="true">🕸️</span></span>
-          <div><code>agent-network.json</code><p>How the café, salon and gym agents find and refer to each other.</p></div>
+          <div><code>agentready_local.network.json</code><p>How the café, salon and gym agents find and refer to each other.</p></div>
         </div>
         <div class="file">
           <span class="file-ic"><span class="emo ic-bolt lg" aria-hidden="true">⚡️</span></span>
-          <div><code>actions.json</code><p>Callable actions like <span style="font-family:'JetBrains Mono',monospace">book_table</span> with inputs, outputs and consent rules.</p></div>
+          <div><code>site-actions.js</code><p>Callable actions like <span style="font-family:'JetBrains Mono',monospace">website_create_booking</span> with inputs, outputs and consent rules.</p></div>
         </div>
         <div class="file">
           <span class="file-ic"><span class="emo ic-run lg" aria-hidden="true">▶️</span></span>
@@ -602,7 +611,7 @@ html{scroll-behavior:auto}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>Chitkara University · Open Agentic Web Challenge 2027</span>
+      <span>Chitkara University · Open Agentic Web Challenge 2027 · <a href="https://github.com/Jais3159/agentready-local">Open-source repo</a> · <a href="./agent-manifest.json">Agent manifest</a></span>
       <span>Sample / demo concept — businesses, prices &amp; bookings are illustrative.</span>
     </div>
   </div>

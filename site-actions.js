@@ -6,8 +6,9 @@ const BUSINESSES = {
   salon: {
     name: "Glow Studio Salon",
     services: [
-      { name: "Haircut", price_inr: 399, minutes: 45 },
-      { name: "Beard trim", price_inr: 199, minutes: 20 },
+      { name: "Haircut + styling", price_inr: 399, minutes: 45 },
+      { name: "Beard trim", price_inr: 149, minutes: 20 },
+      { name: "Facial (45 min)", price_inr: 799, minutes: 45 },
     ],
     slots: [
       { day: "Saturday", time: "17:00", available: false },
@@ -16,10 +17,12 @@ const BUSINESSES = {
     ],
   },
   restaurant: {
-    name: "The Corner Café (sample)",
+    name: "The Corner Café",
     services: [
+      { name: "Table for 2–8 guests", price_inr: 0, note: "Free booking" },
       { name: "Veg dinner for 4", price_inr: 1800, minutes: 90 },
-      { name: "Table for 2", price_inr: 900, minutes: 60 },
+      { name: "Weekend brunch", price_inr: 499, note: "per person" },
+      { name: "Birthday corner", price_inr: 999 },
     ],
     slots: [
       { day: "Saturday", time: "20:00", available: true },
@@ -28,10 +31,11 @@ const BUSINESSES = {
     ],
   },
   gym: {
-    name: "PulseFit Gym (sample)",
+    name: "PulseFit Gym",
     services: [
-      { name: "Free trial session", price_inr: 0, minutes: 60 },
-      { name: "Monthly plan", price_inr: 1499, minutes: 0 },
+      { name: "1-day trial", price_inr: 0 },
+      { name: "Monthly membership", price_inr: 1499 },
+      { name: "Personal training", price_inr: 6999, note: "per month" },
     ],
     slots: [
       { day: "Sunday", time: "08:00", available: true },
@@ -70,7 +74,12 @@ export async function website_create_booking({ business_id, service, day, time, 
   }
   const business = BUSINESSES[business_id];
   if (!business) return { error: `Unknown business: ${business_id}` };
+  if (service && !business.services.some((sv) => sv.name === service)) {
+    return { error: `Unknown service at ${business.name}: ${service}. Known: ${business.services.map((sv) => sv.name).join(", ")}` };
+  }
   const slot = business.slots.find((s) => s.day === day && s.time === time);
+  const already = loadBookings().some((b) => b.business_id === business_id && b.day === day && b.time === time && b.status.startsWith("confirmed"));
+  if (already) return { error: `Slot already booked in this demo: ${day} ${time} at ${business.name}` };
   if (!slot || !slot.available) {
     return { error: `Slot not available: ${day} ${time} at ${business.name}` };
   }
@@ -89,7 +98,10 @@ export async function website_create_booking({ business_id, service, day, time, 
   return booking;
 }
 
-export async function website_cancel_booking({ booking_id }) {
+export async function website_cancel_booking({ booking_id, consent }) {
+  if (consent !== true) {
+    return { error: "Consent required before cancelling. Ask the visitor first." };
+  }
   const bookings = loadBookings();
   const booking = bookings.find((b) => b.booking_id === booking_id);
   if (!booking) return { error: `Booking not found: ${booking_id}` };

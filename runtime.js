@@ -99,7 +99,9 @@ async function chat() {
                    Authorization: "Bearer " + key },
         body: JSON.stringify({ model, messages, tools: toolsFor(agent) }) });
       if (!res.ok) throw new Error("Model provider answered " + res.status);
-      const msg = (await res.json()).choices[0].message;
+      const data = await res.json();
+      const msg = data.choices && data.choices[0] && data.choices[0].message;
+      if (!msg) throw new Error("Model provider returned no message");
       messages.push(msg);
       if (!msg.tool_calls || !msg.tool_calls.length) {
         say(agent.name, msg.content || "(no reply)"); status("Done."); return;
@@ -129,7 +131,7 @@ async function chat() {
     status("Error: " + e.message);
   }
 }
-$("agentSend").addEventListener("click", chat);
+$("agentSend").addEventListener("click", async () => { const b = $("agentSend"); if (b.disabled) return; b.disabled = true; try { await chat(); } finally { b.disabled = false; } });
 $("agentInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chat(); }
 });

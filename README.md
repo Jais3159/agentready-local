@@ -1,35 +1,77 @@
 # AgentReady Local
 
-Local shops, ready for AI assistants — websites whose built-in agents other AI agents can ask, book, and plan with directly.
+**Local shops, ready for AI agents.** Every café, salon and gym gets a website
+with a small AI agent living inside it. Humans browse it like any normal page —
+and a customer's AI agent can talk to the shop's agent directly to check slots
+and make bookings, after human consent. No forms, no phone calls, no waiting.
 
-Built for the Open Agentic Web Challenge (Devpost). Deadline: 11 Jan 2027.
-Team: Jashan Kumar, Mannat Verma, Mannatpreet Kaur — Chitkara University.
+- **Live site:** https://jais3159.github.io/agentready-local/
+- **Repo:** https://github.com/Jais3159/agentready-local
+- **Built for:** Open Agentic Web Challenge (Devpost) — submission deadline 11 Jan 2027, 9:30 PM IST
+- **Team:** Jashan Kumar, Mannat Verma, Mannatpreet Kaur — Chitkara University
+- **Licence:** MIT (see `LICENSE`)
 
-## Hero demo
-One request a normal website cannot handle:
+> All businesses, prices, slots and booking IDs are sample demo data. Nothing
+> here makes a real booking or payment.
 
-> "Plan my Saturday — haircut around 5, veg dinner for 4 at 8 within Rs 2,000, gym trial Sunday morning; if anything is full, adjust the other timings."
+## Hero demo (the one request a normal website can't handle)
 
-The planner agent talks to the salon, restaurant and gym agents, they solve the timing clash together (the 5 PM haircut slot is full, so it moves to 5:45 PM), ask for consent, and return all three booking IDs.
+> "Plan my Saturday — haircut around 5, veg dinner for 4 at 8 within ₹2,000,
+> gym trial Sunday morning; if anything is full, adjust the other timings."
 
-## Files
-- `index.html` — the human-facing sample website (approved design)
-- `agent-manifest.json` — public index of the agent network (name, front agent, network file)
-- `agentready_local.network.json` — the agent network as data: planner + salon, restaurant, gym agents
-- `links.json` — peer-network link map (empty: no peer sites yet)
-- `site-actions.js` — grounded actions the agents can call: check availability, create booking (consent required), cancel booking
-- `data/businesses.json` — sample demo businesses, services, prices and slots
-- `runtime.js` — browser runtime: loads the manifest/network, runs the planner agent with the visitor's own LLM key, executes site actions after consent
+The planner agent talks to the salon, café and gym agents. The 5:00 PM haircut
+slot is full, so they move it to 5:45–6:30 PM (₹399), keep veg dinner for 4 at
+8:00 PM (Table 6, est. ₹1,800 — ₹200 under budget), book the free gym trial
+Sunday 8:00 AM, ask for **one consent for all three**, and return three booking
+IDs (`ARL-SALON-…`, `ARL-CAFE-…`, `ARL-GYM-…`). Single-booking presets and
+typed requests also work; cancelling the consent books nothing.
 
-## Notes
-- All businesses, prices and slots are sample demo data.
-- Visitors bring their own LLM key (BYOK); no key is stored in this repo.
-- Step 3 (done in this copy): Saturday-plan hero demo live in index.html — planner + salon/café/gym agents, 5 PM clash solved to 5:45 PM, dinner Rs 1,800 within Rs 2,000 budget, consent modal, 3 booking IDs. Single-booking presets still work.
-- Step 4: browser runtime (runtime.js) with bring-your-own-key chat added; manifest/network aligned to the official conformance criteria. See VALIDATION.md.
-- Next steps: upload this copy to GitHub Pages, run the organisers' conformance checker (conformance/check_site.mjs), record the demo video.
+## Try the real planner (bring your own key)
 
-## Step 4b
-3D scroll-driven UI upgrade (parallax hero, tilt cards, scroll reveals, styled planner panel). See CHANGES.md.
+The "Ask the planner" section runs the published agent network in your browser:
 
-## UI v6 minimal
-Clean minimal redesign per team feedback: warm off-white, deep emerald accent, simple cards, subtle fade-up only. See CHANGES.md.
+1. Open **AI model settings** on the live site.
+2. Provider URL defaults to Otari (`https://api.otari.ai/api/v1`); any
+   OpenAI-compatible endpoint works. Model defaults to `alibaba/qwen3.8-flash`.
+3. Paste **your own** LLM API key and press **Save and start**. The key stays
+   in this tab's session storage and is sent only to the provider you chose —
+   never to this site, never stored in this repo.
+4. Message the planner. Irreversible actions (create/cancel booking) always ask
+   you first.
+
+Judges: use your own key exactly as above. No key is needed for the scripted
+Saturday-plan demo.
+
+## Architecture
+
+| File | What it is |
+|---|---|
+| `index.html` | Human-facing site: sample businesses, Saturday-plan demo, BYOK planner chat. Minimal design, mobile-first. |
+| `agent-manifest.json` | Public index other agents discover: network name, front agent (`local_planner`), network file, grounded actions, BYOK router. Linked via `<link rel="agent-manifest">`. |
+| `agentready_local.network.json` | The agent network as data: planner + salon/café/gym agents, instructions, tools. |
+| `site-actions.js` | Grounded actions agents may call: `website_check_availability`, `website_create_booking`, `website_cancel_booking`. Create/cancel require `consent: true`; unknown services and double-booked slots are refused. |
+| `runtime.js` | Team-written browser runtime: loads manifest + network, runs the front agent with the visitor's key, hands off to shop agents, executes tools, confirms before irreversible actions. |
+| `links.json` | Peer-network link map (closed peer policy; no peer sites yet). |
+| `data/businesses.json` | Sample businesses, services, prices, hours, ratings, slots — kept consistent with the page and `site-actions.js`. |
+| `404.html`, `robots.txt` | Friendly not-found page; crawler basics. |
+
+## Run locally
+
+Any static server works (ES modules + fetch need http, not `file://`):
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000/
+```
+
+## Validation
+
+See `VALIDATION.md`. Manual audit against the organisers' conformance criteria
+is done; the official checker still needs one run against the live URL with a
+real key before submitting:
+
+```bash
+node conformance/check_site.mjs https://jais3159.github.io/agentready-local/
+```
+
+Site must stay live until 18 Jan 2027 (judging).
