@@ -1,46 +1,30 @@
-# Step 4c — UI v2: obvious mobile scroll-driven 3D
+# UI v3 — Unreal dark immersive redesign (Step 4d)
 
-User feedback on v1 (Step 4b): "nothing changed it is still same." Correct on
-a phone: v1 tilt was mouse-only and parallax was a few pixels. v2 makes
-scroll position itself drive large transforms, so every swipe visibly moves
-the scene. Visual-only; all functionality preserved.
+Team feedback: previous UI looked almost the same; wanted eye-catching, unreal.
+Full visual redesign, not an animation tweak. Functionality unchanged.
 
-## What changed (index.html only)
-- Hero scene transforms over the first viewport of scrolling (`--hp`
-  progress): photo scales/rotates in 3D, headline slides opposite and fades,
-  floating agent cards fly apart in opposite directions with rotation/scale.
-- Animated "Scroll — watch it move" cue in the hero.
-- Business/step/file cards: rotateY +/-36deg + rotateX 17deg + rise 110px +
-  scale .8 to 1 as they enter, staggered, then keep a slight continuous 3D
-  tilt based on position in the viewport while scrolling. Works on touch.
-- Section headings slide/rotate/scale in from alternating sides.
-- Demo: panel and chat scale/rotate in; chat is sticky on mobile too (with
-  scroll room so it visibly pins), bubbles pop in with 3D depth.
-- Gold strip is now a scroll-tied marquee (moves as you scroll, duplicated
-  content for a seamless wrap), tilted -1.1deg.
-- Cache-bust markers: meta agentready-ui-version=3d-v2-2026-12-25 + HTML
-  comment. If the live page still looks old after upload, hard-refresh /
-  reopen — GitHub Pages + phone cache.
-- Performance: transform/opacity only, rAF-throttled, off-screen elements
-  skipped, no external libraries, overflow-x clipped.
-  prefers-reduced-motion disables the v2 engine and transforms.
-  No-JS stays fully visible (transforms only under html.js-3d-v2).
+## What changed (index.html visual layer only)
+- Dark immersive scene: near-black emerald, glowing gold/emerald orbs,
+  fixed grid + noise, glass panels, neon accents. Dark is the design.
+- Hero full-screen scene: huge type (up to 7.6rem, outline + gradient
+  italic lines), giant outlined AGENTREADY backdrop drifting on scroll,
+  layered 3D photo rotating on scroll, floating glass cards flying apart.
+- Tilted gold marquee tied to scroll; giant outlined scene numbers
+  01/02/03; huge left-aligned headlines; staggered card offsets.
+- Business cards large image-led, dark glass, glow borders, neon badges.
+- Demo dark glass command centre, neon bubbles, ticket-style booking
+  confirmation, dark consent modal. Planner dark glass to match.
+- Cache-bust: meta unreal-v3-2026-12-25; open live site with ?v=3.
 
-## Unchanged
-Saturday-plan demo, single bookings, consent modal, Ask-the-planner BYOK
-chat (data-agent-check key/key-save/input/send), agent-manifest link,
-runtime.js, site-actions.js, all JSON. Team footer and sample labelling
-preserved. No third-party branding.
+## Preserved
+Saturday demo, single bookings, consent, BYOK planner
+(data-agent-check key/key-save/input/send), manifest link,
+runtime/actions/JSON unchanged, team footer, sample labels, no branding.
+Reduced-motion respected; transform/opacity only; overflow-x clipped.
 
 ## Tests
-- JSON valid (manifest, network, links, businesses); node --check
-  runtime.js, site-actions.js, all 3 inline scripts.
-- jsdom drive: js-3d-v2 active, scroll cue present, strip duplicated
-  (33 items), simulated scroll set --hp/--strip-x and card transforms;
-  plan preset, clash ("5:00 PM is full") + budget (Rs 1,800 / Rs 200 under),
-  "Allow all 3 bookings?" consent, Allow, "Saturday plan confirmed" with
-  ARL-SALON/CAFE/GYM booking IDs; planner marks + manifest link present.
-- Branding grep clean.
-- Caveat: no headless browser here, so phone visual/overflow not
-  screenshot-verified — eyeball live page on phone after upload, scrolling
-  slowly through hero, cards, demo.
+JSON valid; node --check runtime/actions/all inline scripts;
+jsdom: plan -> clash + ₹1,800 budget -> Allow all 3 -> Saturday plan
+confirmed with 3 ARL IDs; single café -> consent -> confirmed;
+planner marks + manifest present; branding grep clean.
+Caveat: no headless browser here; eyeball phone after upload (?v=3).
