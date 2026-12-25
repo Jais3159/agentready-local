@@ -8,55 +8,31 @@
   },
   "businesses": [
     {
-      "id": "salon",
-      "name": "Glow Studio Salon",
-      "type": "salon",
-      "area": "Model Town (sample)",
-      "services": [
-        {
-          "name": "Haircut",
-          "price_inr": 399,
-          "minutes": 45
-        },
-        {
-          "name": "Beard trim",
-          "price_inr": 199,
-          "minutes": 20
-        }
-      ],
-      "slots": [
-        {
-          "day": "Saturday",
-          "time": "17:00",
-          "available": false
-        },
-        {
-          "day": "Saturday",
-          "time": "17:45",
-          "available": true
-        },
-        {
-          "day": "Saturday",
-          "time": "18:30",
-          "available": true
-        }
-      ]
-    },
-    {
       "id": "restaurant",
       "name": "The Corner Café",
       "type": "restaurant",
       "area": "Sector 17 (sample)",
+      "hours": "10 AM – 11 PM",
+      "rating": 4.6,
       "services": [
+        {
+          "name": "Table for 2–8 guests",
+          "price_inr": 0,
+          "note": "Free booking"
+        },
         {
           "name": "Veg dinner for 4",
           "price_inr": 1800,
           "minutes": 90
         },
         {
-          "name": "Table for 2",
-          "price_inr": 900,
-          "minutes": 60
+          "name": "Weekend brunch",
+          "price_inr": 499,
+          "note": "per person"
+        },
+        {
+          "name": "Birthday corner",
+          "price_inr": 999
         }
       ],
       "slots": [
@@ -78,20 +54,67 @@
       ]
     },
     {
+      "id": "salon",
+      "name": "Glow Studio Salon",
+      "type": "salon",
+      "area": "Model Town (sample)",
+      "hours": "10 AM – 8 PM",
+      "rating": 4.8,
+      "services": [
+        {
+          "name": "Haircut + styling",
+          "price_inr": 399,
+          "minutes": 45
+        },
+        {
+          "name": "Beard trim",
+          "price_inr": 149,
+          "minutes": 20
+        },
+        {
+          "name": "Facial (45 min)",
+          "price_inr": 799,
+          "minutes": 45
+        }
+      ],
+      "slots": [
+        {
+          "day": "Saturday",
+          "time": "17:00",
+          "available": false
+        },
+        {
+          "day": "Saturday",
+          "time": "17:45",
+          "available": true
+        },
+        {
+          "day": "Saturday",
+          "time": "18:30",
+          "available": true
+        }
+      ]
+    },
+    {
       "id": "gym",
       "name": "PulseFit Gym",
       "type": "gym",
       "area": "Phase 7 (sample)",
+      "hours": "6 AM – 10 PM",
+      "rating": 4.7,
       "services": [
         {
-          "name": "Free trial session",
-          "price_inr": 0,
-          "minutes": 60
+          "name": "1-day trial",
+          "price_inr": 0
         },
         {
-          "name": "Monthly plan",
-          "price_inr": 1499,
-          "minutes": 0
+          "name": "Monthly membership",
+          "price_inr": 1499
+        },
+        {
+          "name": "Personal training",
+          "price_inr": 6999,
+          "note": "per month"
         }
       ],
       "slots": [
