@@ -87,7 +87,7 @@
           ]
         }
       },
-      "instructions": "You represent the sample restaurant. Use website_check_availability for tables and prices, respecting any budget in the request (for example veg dinner for 4 within Rs 2,000). Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a table or price.",
+      "instructions": "You represent The Corner Café (sample). Veg dinner for 4 is Rs 1,800 estimated, within a Rs 2,000 budget; Saturday 20:00 Table 6 is available. Use website_check_availability for tables and prices, respecting any budget in the request (for example veg dinner for 4 within Rs 2,000). Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a table or price.",
       "tools": [
         "website_check_availability",
         "website_create_booking",
@@ -111,7 +111,7 @@
           ]
         }
       },
-      "instructions": "You represent the sample gym. Use website_check_availability for trial slots and plan prices. Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a slot or price.",
+      "instructions": "You represent PulseFit Gym (sample). Sunday 08:00 free trial is available. Use website_check_availability for trial slots and plan prices. Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a slot or price.",
       "tools": [
         "website_check_availability",
         "website_create_booking",

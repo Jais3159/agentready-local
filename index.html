@@ -335,6 +335,24 @@ footer .logo em{color:var(--gold-2)}
 .consent-box .confirm-rows{font-size:.97rem}
 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal .fine{font-size:.82rem;color:var(--muted);text-align:center;margin-top:16px;font-style:italic;font-family:var(--serif);font-size:.95rem}
+
+/* ---------- Saturday-plan hero demo ---------- */
+.plan-chip{background:linear-gradient(140deg,var(--gold-2),var(--gold));color:var(--gold-ink);
+  border-color:transparent;font-weight:800;box-shadow:0 16px 32px -14px rgba(184,134,47,.85)}
+.plan-chip:hover{background:linear-gradient(140deg,var(--gold-2),var(--gold));filter:brightness(1.05)}
+.plan-chip .plan-kicker{display:block;font-family:"JetBrains Mono",monospace;font-style:normal;
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.msg.salon .bubble{border-left:4px solid #b8862f}
+.msg.restaurant .bubble{border-left:4px solid #8a4b2a}
+.msg.gym .bubble{border-left:4px solid #14532d}
+.plan-card .plan-line{display:flex;justify-content:space-between;gap:14px;padding:11px 0;
+  border-bottom:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line))}
+.plan-card .plan-line:last-child{border-bottom:0}
+.plan-card .plan-line span{color:var(--muted)}
+.plan-card .plan-line b{text-align:right}
+.plan-card .plan-id{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--accent);
+  font-weight:700;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:520px){.plan-card .plan-line{flex-direction:column;gap:2px}.plan-card .plan-line b{text-align:left}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
@@ -486,9 +504,9 @@ footer .logo em{color:var(--gold-2)}
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Live demo</p>
-      <h2>Watch two agents finish a booking</h2>
-      <p>Pick a business and a request — or type your own. The customer agent discovers the shop's agent,
-        checks availability, and only confirms after <b>you</b> allow it.</p>
+      <h2>Watch agents plan a whole Saturday</h2>
+      <p>One request a normal website can't handle: the planner agent talks to the salon, restaurant
+        and gym agents, solves a timing clash, checks the budget, and only confirms after <b>you</b> allow it.</p>
     </div>
     <div class="demo-grid">
 
@@ -496,24 +514,33 @@ footer .logo em{color:var(--gold-2)}
         <h3>Customer agent</h3>
         <p class="hint">Tell it what you want. It talks to the shop's agent for you.</p>
 
-        <p class="pick-label">1 · Choose a business</p>
+        <p class="pick-label">⭐ Hero demo · one request, three shops</p>
+        <div class="chips">
+          <button type="button" class="chip plan-chip" id="planBtn">
+            <span class="plan-kicker">Plan my Saturday</span>
+            “Plan my Saturday — haircut around 5, veg dinner for 4 at 8 within ₹2,000, gym trial Sunday morning; if anything is full, adjust the other timings.”
+          </button>
+        </div>
+
+        <p class="pick-label">Or a single booking · choose a business</p>
         <div class="seg" role="group" aria-label="Choose a business">
           <button data-biz="cafe" aria-pressed="true">☕ Café</button>
           <button data-biz="salon" aria-pressed="false">✂️ Salon</button>
           <button data-biz="gym" aria-pressed="false">🏋️ Gym</button>
         </div>
 
-        <p class="pick-label">2 · Pick a request</p>
+        <p class="pick-label">Pick a request</p>
         <div class="chips" id="presetChips"></div>
 
         <p class="pick-label">…or type your own</p>
         <form class="ask-row" id="askForm">
           <input id="askInput" type="text" autocomplete="off"
-            placeholder="e.g. Book a table for 2 at 7 PM" aria-label="Type your request">
+            placeholder="e.g. Plan my Saturday — haircut, dinner, gym trial" aria-label="Type your request">
           <button class="btn" type="submit" id="askBtn">Ask</button>
         </form>
-        <p class="demo-note">Try mentioning a time (“at 8 PM”), people (“for 4”) or a service
-          (“haircut”, “trial”). Sample data only — the booking ID is generated in your browser.</p>
+        <p class="demo-note">Try the Saturday plan above, or type your own single request mentioning a time
+          (“at 8 PM”), people (“for 4”) or a service (“haircut”, “trial”).
+          Sample data only — booking IDs are generated in your browser.</p>
       </div>
 
       <div class="chat" aria-label="Agent conversation">
@@ -643,7 +670,7 @@ footer .logo em{color:var(--gold-2)}
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
     </div>
     <h3 id="consentTitle">Allow this booking?</h3>
-    <p>The customer agent is about to confirm with the shop's agent. Nothing is booked until you allow it.</p>
+    <p id="consentText">The customer agent is about to confirm with the shop's agent. Nothing is booked until you allow it.</p>
     <div class="consent-box"><div class="confirm-rows" id="consentRows"></div></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="consentCancel" type="button">Cancel</button>
@@ -811,6 +838,10 @@ function rowsHTML(d){
 var consentResolve = null;
 var consentBack = document.getElementById("consentBack");
 function askConsent(d){
+  document.getElementById("consentTitle").textContent = "Allow this booking?";
+  document.getElementById("consentText").textContent =
+    "The customer agent is about to confirm with the shop's agent. Nothing is booked until you allow it.";
+  document.getElementById("consentAllow").textContent = "✓ Allow booking";
   document.getElementById("consentRows").innerHTML = rowsHTML(d);
   consentBack.classList.add("open");
   document.getElementById("consentAllow").focus();
@@ -833,8 +864,114 @@ function bookingId(){
   return "ARL-" + s;
 }
 
+
+var PLAN_TEXT = "Plan my Saturday — haircut around 5, veg dinner for 4 at 8 within ₹2,000, gym trial Sunday morning; if anything is full, adjust the other timings.";
+
+function isPlanRequest(text){
+  var t = text.toLowerCase();
+  var parts = 0;
+  if(/hair|salon/.test(t)) parts++;
+  if(/dinner|table|restaurant|cafe|café/.test(t)) parts++;
+  if(/gym|trial|workout/.test(t)) parts++;
+  return parts >= 2 && /plan|saturday/.test(t);
+}
+
+function planRowsHTML(ids){
+  var rows = [
+    ["✂️ Glow Studio Salon (sample)", "Haircut · Saturday 5:45–6:30 PM · ₹399", ids ? ids.salon : ""],
+    ["☕ The Corner Café (sample)", "Veg dinner for 4 · Saturday 8:00 PM · est. ₹1,800 of ₹2,000 budget", ids ? ids.restaurant : ""],
+    ["🏋️ PulseFit Gym (sample)", "Free trial · Sunday 8:00 AM · Free", ids ? ids.gym : ""]
+  ];
+  return rows.map(function(r){
+    return "<div class='plan-line'><span>" + r[0] + "</span><b>" + r[1] +
+      (r[2] ? "<br><span class='plan-id'>" + r[2] + "</span>" : "") + "</b></div>";
+  }).join("");
+}
+
+function askConsentPlan(){
+  document.getElementById("consentTitle").textContent = "Allow all 3 bookings?";
+  document.getElementById("consentText").textContent =
+    "The planner agent solved the clash and is about to confirm with all three shop agents. Nothing is booked until you allow it.";
+  document.getElementById("consentRows").innerHTML = planRowsHTML(null);
+  document.getElementById("consentAllow").textContent = "✓ Allow all 3 bookings";
+  consentBack.classList.add("open");
+  document.getElementById("consentAllow").focus();
+  return new Promise(function(res){ consentResolve = res; });
+}
+
+async function agentSay(side, who, text, wait){
+  var t = showTyping(side, who);
+  await sleep(wait || 850); t.remove();
+  addMsg(side, who, text);
+  await sleep(550);
+}
+
+async function runPlan(text){
+  busy = true; askBtn.disabled = true;
+  document.getElementById("shopAvatar").textContent = "⭐";
+  document.getElementById("chatTitle").textContent = "Planner agent ⇄ Salon · Café · Gym agents";
+  document.getElementById("chatSub").textContent = "agent-manifest.json · 3 shop agents discovered";
+  chatStatus.textContent = "Planner agent is coordinating three shop agents…";
+
+  addMsg("me", "You → planner agent", text);
+  await sleep(650);
+  addSys("Planner discovered 3 shop agents via agent-manifest.json ✓");
+  await sleep(500);
+
+  await agentSay("me", "Planner agent → Salon agent",
+    "Hi! Haircut this Saturday around 5:00 PM, please. What slots do you have?");
+  await agentSay("them salon", "Salon agent · Glow Studio Salon",
+    "5:00 PM is full, sorry. I can do 5:45–6:30 PM instead — haircut is ₹399 (sample price). Would that still work with the rest of the plan?");
+  await agentSay("me", "Planner agent → Café agent",
+    "The haircut moves to 5:45 PM and ends 6:30 PM. Is a veg dinner for 4 at 8:00 PM still fine, within a ₹2,000 budget?");
+  await agentSay("them restaurant", "Café agent · The Corner Café",
+    "Yes — Table 6 is free Saturday at 8:00 PM. Veg dinner for 4 is estimated at ₹1,800, so you're ₹200 under the ₹2,000 budget. And 6:30 PM salon finish leaves plenty of time to reach us.");
+  await agentSay("me", "Planner agent → Gym agent",
+    "Last piece: a free gym trial on Sunday morning, please.");
+  await agentSay("them gym", "Gym agent · PulseFit Gym",
+    "Sunday 8:00 AM trial slot is open with Trainer Rohan (sample). It's free — shall I hold it?");
+  await agentSay("me", "Planner agent",
+    "Plan solved ✓ Haircut shifted 5:00 → 5:45 PM because 5:00 was full, dinner stays 8:00 PM within budget, gym trial Sunday 8:00 AM. I just need your permission to confirm all three.");
+
+  addSys("Consent requested · waiting for your approval…");
+  chatStatus.textContent = "Waiting for your approval in the pop-up…";
+  var ok = await askConsentPlan();
+
+  if(!ok){
+    addMsg("me", "Planner agent", "No problem — I cancelled the whole plan. Nothing was booked at any shop. Tell me another plan whenever you're ready.");
+    chatStatus.textContent = "Cancelled by you. Nothing was booked.";
+    busy = false; askBtn.disabled = false;
+    return;
+  }
+
+  addMsg("me", "Planner agent → all 3 shop agents", "Approved by the customer ✓ Please confirm all three bookings.");
+  await sleep(650);
+  await agentSay("them salon", "Salon agent · Glow Studio Salon", "Confirmed — haircut Saturday 5:45 PM ✓", 700);
+  await agentSay("them restaurant", "Café agent · The Corner Café", "Confirmed — veg dinner for 4, Saturday 8:00 PM, Table 6 ✓", 700);
+  await agentSay("them gym", "Gym agent · PulseFit Gym", "Confirmed — free trial Sunday 8:00 AM ✓", 700);
+
+  var ids = {
+    salon: "ARL-SALON-" + bookingId().slice(4),
+    restaurant: "ARL-CAFE-" + bookingId().slice(4),
+    gym: "ARL-GYM-" + bookingId().slice(4)
+  };
+  var card = document.createElement("div");
+  card.className = "confirm-card plan-card";
+  card.innerHTML =
+    "<h4>✅ Saturday plan confirmed</h4>" +
+    "<div class='bid'>3 bookings · 1 request · 0 forms filled</div>" +
+    planRowsHTML(ids);
+  chatBody.appendChild(card); scrollChat();
+  await sleep(500);
+  addMsg("me", "Planner agent",
+    "All set! Show each booking ID at the shop. Haircut 5:45 PM, dinner 8:00 PM within budget, gym trial Sunday 8:00 AM. (Sample bookings — no real reservation was made.)");
+  chatStatus.textContent = "Done — three shops planned in one request. Try it again or pick a single booking!";
+  busy = false; askBtn.disabled = false;
+}
+
 async function runRequest(text){
   if(busy || !text.trim()) return;
+  if(isPlanRequest(text)){ runPlan(text); return; }
   busy = true; askBtn.disabled = true;
   var d = parseRequest(text);
   if(d.bizKey !== current) setBiz(d.bizKey, false);
@@ -919,6 +1056,9 @@ document.querySelectorAll("[data-talk]").forEach(function(btn){
     document.getElementById("demo").scrollIntoView({behavior:"smooth"});
     setTimeout(function(){ runRequest(BIZ[key].presets[0]); }, 650);
   });
+});
+document.getElementById("planBtn").addEventListener("click", function(){
+  if(!busy) runPlan(PLAN_TEXT);
 });
 document.getElementById("askForm").addEventListener("submit", function(e){
   e.preventDefault();

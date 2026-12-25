@@ -16,7 +16,7 @@ const BUSINESSES = {
     ],
   },
   restaurant: {
-    name: "THE AVENRY (sample concept)",
+    name: "The Corner Café (sample)",
     services: [
       { name: "Veg dinner for 4", price_inr: 1800, minutes: 90 },
       { name: "Table for 2", price_inr: 900, minutes: 60 },
@@ -28,7 +28,7 @@ const BUSINESSES = {
     ],
   },
   gym: {
-    name: "Powerhouse Gym (sample concept)",
+    name: "PulseFit Gym (sample)",
     services: [
       { name: "Free trial session", price_inr: 0, minutes: 60 },
       { name: "Monthly plan", price_inr: 1499, minutes: 0 },

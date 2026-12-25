@@ -23,4 +23,5 @@ The planner agent talks to the salon, restaurant and gym agents, they solve the 
 ## Notes
 - All businesses, prices and slots are sample demo data.
 - Visitors bring their own LLM key (BYOK); no key is stored in this repo.
-- Next steps: publish on GitHub Pages, wire the reference runtime, run the organisers' conformance checker, record the demo video.
+- Step 3 (done in this copy): Saturday-plan hero demo live in index.html — planner + salon/café/gym agents, 5 PM clash solved to 5:45 PM, dinner Rs 1,800 within Rs 2,000 budget, consent modal, 3 booking IDs. Single-booking presets still work.
+- Next steps: upload this copy to GitHub Pages, wire the reference runtime, run the organisers' conformance checker, record the demo video.
