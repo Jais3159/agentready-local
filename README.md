@@ -19,9 +19,11 @@ The planner agent talks to the salon, restaurant and gym agents, they solve the 
 - `links.json` — peer-network link map (empty: no peer sites yet)
 - `site-actions.js` — grounded actions the agents can call: check availability, create booking (consent required), cancel booking
 - `data/businesses.json` — sample demo businesses, services, prices and slots
+- `runtime.js` — browser runtime: loads the manifest/network, runs the planner agent with the visitor's own LLM key, executes site actions after consent
 
 ## Notes
 - All businesses, prices and slots are sample demo data.
 - Visitors bring their own LLM key (BYOK); no key is stored in this repo.
 - Step 3 (done in this copy): Saturday-plan hero demo live in index.html — planner + salon/café/gym agents, 5 PM clash solved to 5:45 PM, dinner Rs 1,800 within Rs 2,000 budget, consent modal, 3 booking IDs. Single-booking presets still work.
-- Next steps: upload this copy to GitHub Pages, wire the reference runtime, run the organisers' conformance checker, record the demo video.
+- Step 4: browser runtime (runtime.js) with bring-your-own-key chat added; manifest/network aligned to the official conformance criteria. See VALIDATION.md.
+- Next steps: upload this copy to GitHub Pages, run the organisers' conformance checker (conformance/check_site.mjs), record the demo video.

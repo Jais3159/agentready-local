@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>AgentReady Local — Sample Website</title>
+<link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700;1,800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -566,6 +567,26 @@ footer .logo em{color:var(--gold-2)}
 </section>
 
 <!-- ================= HOW IT WORKS ================= -->
+
+<section class="section" id="assistant">
+  <h2>Ask the AgentReady Local planner</h2>
+  <p>This page runs the published agent network in your browser. Bring your own
+  LLM key — it is sent only to the model provider you choose, never stored in this site.</p>
+  <details open>
+    <summary>⚙ AI model settings</summary>
+    <label>Provider URL <input id="agentProvider" type="url" value="https://api.otari.ai/api/v1" size="38"></label>
+    <label>Model <input id="agentModel" type="text" value="alibaba/qwen3.8-flash" size="28"></label>
+    <label>API key <input id="agentKey" type="password" data-agent-check="key" autocomplete="off" placeholder="Your own LLM API key"></label>
+    <button id="agentKeySave" type="button" data-agent-check="key-save">Save and start</button>
+  </details>
+  <div id="agentLog" aria-live="polite" style="max-height:320px;overflow-y:auto;margin:16px 0"></div>
+  <label for="agentInput">Message the planner agent</label>
+  <textarea id="agentInput" data-agent-check="input" rows="3" style="width:100%"
+    placeholder="Ask the planner agent — e.g. Plan my Saturday: haircut around 5, veg dinner for 4 at 8 within Rs 2,000, gym trial Sunday morning"></textarea>
+  <button id="agentSend" type="button" data-agent-check="send">Send</button>
+  <p id="agentStatus">Loading agent network…</p>
+</section>
+
 <section class="section" id="how">
   <div class="wrap">
     <div class="section-head">
@@ -1073,5 +1094,6 @@ document.getElementById("resetChat").addEventListener("click", function(){
 setBiz("cafe", true);
 })();
 </script>
+<script type="module" src="./runtime.js"></script>
 </body>
 </html>

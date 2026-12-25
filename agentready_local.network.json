@@ -18,7 +18,7 @@
     }
   },
   "llm_config": {
-    "model_name": "gpt-4.1-mini"
+    "model_name": "alibaba/qwen3.8-flash"
   },
   "max_steps": 12,
   "tools": [
@@ -87,7 +87,7 @@
           ]
         }
       },
-      "instructions": "You represent The Corner Café (sample). Veg dinner for 4 is Rs 1,800 estimated, within a Rs 2,000 budget; Saturday 20:00 Table 6 is available. Use website_check_availability for tables and prices, respecting any budget in the request (for example veg dinner for 4 within Rs 2,000). Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a table or price.",
+      "instructions": "You represent The Corner Caf\u00e9 (sample). Veg dinner for 4 is Rs 1,800 estimated, within a Rs 2,000 budget; Saturday 20:00 Table 6 is available. Use website_check_availability for tables and prices, respecting any budget in the request (for example veg dinner for 4 within Rs 2,000). Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a table or price.",
       "tools": [
         "website_check_availability",
         "website_create_booking",
