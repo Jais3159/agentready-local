@@ -27,3 +27,9 @@ The planner agent talks to the salon, restaurant and gym agents, they solve the 
 - Step 3 (done in this copy): Saturday-plan hero demo live in index.html — planner + salon/café/gym agents, 5 PM clash solved to 5:45 PM, dinner Rs 1,800 within Rs 2,000 budget, consent modal, 3 booking IDs. Single-booking presets still work.
 - Step 4: browser runtime (runtime.js) with bring-your-own-key chat added; manifest/network aligned to the official conformance criteria. See VALIDATION.md.
 - Next steps: upload this copy to GitHub Pages, run the organisers' conformance checker (conformance/check_site.mjs), record the demo video.
+
+## Step 4b
+3D scroll-driven UI upgrade (parallax hero, tilt cards, scroll reveals, styled planner panel). See CHANGES.md.
+
+## UI v6 minimal
+Clean minimal redesign per team feedback: warm off-white, deep emerald accent, simple cards, subtle fade-up only. See CHANGES.md.
