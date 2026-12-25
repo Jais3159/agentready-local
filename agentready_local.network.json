@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "name": "agentready_local",
+    "front_man": "local_planner",
+    "description": "AgentReady Local: one planner coordinating salon, restaurant and gym agents for a single outing plan.",
+    "capabilities": [
+      "multi-shop planning",
+      "availability checks",
+      "consent before booking",
+      "booking IDs"
+    ],
+    "interfaces": {
+      "interactive": "./",
+      "manifest": "./agent-manifest.json",
+      "network": "./agentready_local.network.json",
+      "protocol": "nsdeploy-link/v1",
+      "networkReference": "./agentready_local"
+    }
+  },
+  "llm_config": {
+    "model_name": "gpt-4.1-mini"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "local_planner",
+      "function": {
+        "description": "Plan an outing across local shops in one request.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor or planner request"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the AgentReady Local planner. Break the request into salon, restaurant and gym parts. Ask salon_agent, restaurant_agent and gym_agent to check availability first. If a preferred slot is full, propose the nearest workable timing and adjust the other timings so the plan still fits. Never confirm a booking yourself: first show the full plan with prices and ask for the visitor's consent. Only after consent, ask each shop agent to create its booking, then return all booking IDs together. Use only the sample business data provided by the site actions; never invent prices, slots or booking IDs. Keep replies short and clear.",
+      "tools": [
+        "salon_agent",
+        "restaurant_agent",
+        "gym_agent"
+      ]
+    },
+    {
+      "name": "salon_agent",
+      "function": {
+        "description": "Check salon services and slots, and book after consent.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor or planner request"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You represent Glow Studio Salon (sample). Use website_check_availability for salon slots and prices. If 17:00 Saturday is full, offer 17:45. Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a slot or price.",
+      "tools": [
+        "website_check_availability",
+        "website_create_booking",
+        "website_cancel_booking"
+      ]
+    },
+    {
+      "name": "restaurant_agent",
+      "function": {
+        "description": "Check restaurant tables and prices, and book after consent.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor or planner request"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You represent the sample restaurant. Use website_check_availability for tables and prices, respecting any budget in the request (for example veg dinner for 4 within Rs 2,000). Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a table or price.",
+      "tools": [
+        "website_check_availability",
+        "website_create_booking",
+        "website_cancel_booking"
+      ]
+    },
+    {
+      "name": "gym_agent",
+      "function": {
+        "description": "Check gym trial slots and plans, and book after consent.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor or planner request"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You represent the sample gym. Use website_check_availability for trial slots and plan prices. Use website_create_booking only when the planner confirms the visitor has consented. Report the exact booking ID returned. Never invent a slot or price.",
+      "tools": [
+        "website_check_availability",
+        "website_create_booking",
+        "website_cancel_booking"
+      ]
+    },
+    {
+      "name": "website_check_availability",
+      "toolbox": "website_check_availability"
+    },
+    {
+      "name": "website_create_booking",
+      "toolbox": "website_create_booking"
+    },
+    {
+      "name": "website_cancel_booking",
+      "toolbox": "website_cancel_booking"
+    }
+  ]
+}
