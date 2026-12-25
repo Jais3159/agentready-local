@@ -1,23 +1,19 @@
-# Step 4k — Fix duplicate emoji
+# Step 4l — Business meta emojis
 
-User spotted the last two tech file cards had the same emoji (⚡️ on both
-`actions.json` and `runtime.js`).
+User asked for the old emoji style on the business cards instead of the
+SVG icon tiles ("i want the old emoji here not these one").
 
-Fix (index.html only):
-- `actions.json` keeps ⚡️ (callable actions)
-- `runtime.js` now ▶️ (play/run) with a soft green tint tile (`ic-run`)
-- EMOJI map gains `run:"▶️"` for consistency
+Change (index.html only):
+- Business-card meta rows on all 3 cards now use plain emojis in soft
+  tinted tiles: 🕰️ opening hours, 📍 location, ⭐ rating
+  (replacing the indigo clock / red pin / amber star SVG tiles)
+- Added soft tint classes `ic-hours`, `ic-location`, `ic-rating`;
+  existing `.emo.xs` sizing keeps alignment consistent
 
-File-card emojis now all distinct:
-🪪 agent-manifest.json · 🕸️ agent-network.json · ⚡️ actions.json · ▶️ runtime.js
+Kept unchanged: ☕️ café · ✂️ salon · 🏋️‍♂️ gym · 🧠 planner ·
+🕸️ network · ⚡️ actions · 🪪 manifest · ▶️ runtime (all distinct),
+minimal design, Saturday-plan demo, consent flow, BYOK planner
+`data-agent-check` marks, agent-manifest link. No branding.
 
-Checked other groups: demo selector ☕️/✂️/🏋️‍♂️ distinct; business-card meta
-clock/pin/star SVG tiles unchanged (repeated across cards by design, as
-approved); planner 🧠 unchanged. Minimal design, Saturday demo, consent,
-BYOK planner marks and manifest link preserved. No branding.
-
-Tests: JSON valid (4 files); node --check runtime/actions/inline scripts;
-jsdom drive — file cards distinct, plan preset → clash + ₹1,800 budget →
-consent → Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs;
-planner marks + manifest present. Not pushed — parent to upload
-index.html + CHANGES.md, suggest ?v=10 cache-bypass link.
+Tests: see parent report. Not pushed — parent to upload
+index.html + CHANGES.md, suggest a fresh ?v= cache-bypass link.
