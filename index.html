@@ -358,9 +358,117 @@ footer .logo em{color:var(--gold-2)}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== 3D scroll-driven upgrade (Step 4b) ===== */
+html{overflow-x:clip}
+body{overflow-x:clip}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:120;transform-origin:0 50%;
+  transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--gold),var(--gold-2),#fff2c4);
+  box-shadow:0 0 14px rgba(217,180,92,.75);pointer-events:none}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px);opacity:.55;will-change:transform}
+.orb-a{width:520px;height:520px;right:-190px;top:-160px;
+  background:radial-gradient(circle at 32% 30%,rgba(255,240,196,.95),rgba(217,180,92,.5) 38%,rgba(184,134,47,0) 70%);
+  transform:translate3d(0,calc(var(--sy,0)*.16px),0)}
+.orb-b{width:460px;height:460px;left:-210px;top:46%;
+  background:radial-gradient(circle at 38% 32%,rgba(46,125,86,.5),rgba(13,59,42,.32) 42%,rgba(13,59,42,0) 72%);
+  transform:translate3d(0,calc(var(--sy,0)*-.1px),0)}
+main,footer{position:relative;z-index:1}
+.nav{transition:box-shadow .35s ease,background .35s ease}
+.nav.scrolled{box-shadow:0 18px 44px -22px rgba(20,35,28,.45)}
+.nav.scrolled .nav-in{min-height:62px}
+.nav-in{transition:min-height .35s ease}
+
+/* hero depth */
+.hero{perspective:1200px}
+.hero-visual{transform-style:preserve-3d;will-change:transform}
+.hero-photo{transform:translate3d(0,calc(var(--sy,0)*.055px),0) scale(1.04);will-change:transform}
+.float-ask{translate:0 calc(var(--sy,0)*-.075px)}
+.float-done{translate:0 calc(var(--sy,0)*-.13px)}
+.hero h1{text-shadow:0 2px 0 rgba(255,255,255,.35),0 24px 44px rgba(60,44,10,.16)}
+.hero-grid>div:first-child{transform:translate3d(0,calc(var(--sy,0)*-.028px),0)}
+.strip{transform:rotate(-.4deg) scale(1.02);box-shadow:0 24px 50px -28px rgba(6,23,15,.65);position:relative;z-index:2}
+
+/* scroll reveals (JS adds .reveal/.in; no-JS stays visible) */
+.reveal{opacity:0;transform:perspective(1100px) translateY(46px) rotateX(7deg);transform-origin:50% 100%}
+.reveal.in{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0);
+  transition:opacity .85s ease,transform .95s cubic-bezier(.16,.84,.24,1)}
+.reveal-l{transform:perspective(1100px) translateX(-52px) rotateY(8deg)}
+.reveal-r{transform:perspective(1100px) translateX(52px) rotateY(-8deg)}
+.reveal-l.in,.reveal-r.in{transform:perspective(1100px) translateX(0) rotateY(0)}
+
+/* 3D tilt cards + glare */
+.biz-grid,.steps,.files{perspective:1300px}
+.biz,.step,.file,.tech,.demo-panel{transform-style:preserve-3d;will-change:transform}
+.biz{position:relative}
+.biz-img{transform:translateZ(34px)}
+.biz-body{transform:translateZ(24px)}
+.biz .btn{transform:translateZ(38px)}
+.step-num,.step h3{transform:translateZ(30px)}
+.step p{transform:translateZ(18px)}
+.tilt{position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,246,214,.34),rgba(255,246,214,0) 46%)}
+.tilt.tilting::after{opacity:1}
+.tilt.tilting{transition:box-shadow .35s ease}
+.biz:hover{transform:translateY(-8px)}
+.step:hover{transform:translateY(-6px)}
+
+/* demo: sticky chat + depth */
+@media(min-width:901px){.chat{position:sticky;top:104px}}
+.chat{transform:perspective(1400px) rotateY(-2.2deg) rotateX(1deg);
+  box-shadow:34px 48px 90px -34px rgba(0,0,0,.82),-8px 10px 34px -18px rgba(217,180,92,.35);
+  transition:transform .6s cubic-bezier(.16,.84,.24,1)}
+.chat:hover,.chat:focus-within{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.demo-panel{box-shadow:-26px 40px 80px -36px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,248,231,.14)}
+.msg .bubble{box-shadow:0 10px 24px -10px rgba(60,44,10,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.confirm-card{transform:perspective(900px) rotateX(2deg);box-shadow:0 26px 48px -22px rgba(60,44,10,.5)}
+.modal{transform:perspective(1000px) rotateX(3deg);box-shadow:0 50px 100px -30px rgba(0,0,0,.7)}
+
+/* planner (assistant) section — styled glass panel */
+#assistant{max-width:920px;margin:0 auto;padding:64px 24px}
+#assistant h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:14px;text-align:center}
+#assistant>p{text-align:center;color:var(--muted);max-width:42rem;margin:0 auto 30px}
+#assistant details,#assistant #agentLog,#assistant textarea{
+  background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));
+  border-radius:22px;box-shadow:var(--shadow-sm);backdrop-filter:blur(14px)}
+#assistant details{padding:22px 24px;margin-bottom:18px}
+#assistant summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#assistant label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+#assistant input,#assistant textarea{width:100%;border:1.5px solid color-mix(in srgb,var(--gold) 45%,var(--line));
+  background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 15px;min-height:48px}
+#assistant textarea{padding:15px}
+#assistant input:focus,#assistant textarea:focus{outline:2px solid var(--gold-2);outline-offset:1px}
+#assistant button{margin-top:16px;border:0;border-radius:999px;padding:13px 28px;font-weight:800;cursor:pointer;
+  background:linear-gradient(140deg,var(--gold-2),var(--gold));color:var(--gold-ink);
+  box-shadow:0 14px 30px -12px rgba(150,105,15,.65);transition:transform .2s ease,filter .2s ease}
+#assistant button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+#assistant #agentLog{padding:18px 22px;min-height:64px}
+#assistant #agentStatus{color:var(--muted);font-size:.92rem;margin-top:14px;text-align:center}
+
+/* tech panel depth */
+.tech{transform:perspective(1500px) rotateX(1.4deg);box-shadow:0 54px 100px -44px rgba(6,23,15,.75)}
+.file-ic{transform:translateZ(26px);box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+
+@media(max-width:900px){
+  .chat{transform:none}
+  .orb-a{width:340px;height:340px;right:-150px}
+  .orb-b{width:300px;height:300px;left:-160px}
+  .strip{transform:rotate(-.4deg) scale(1.03)}
+  #assistant{padding:52px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
+  .orb,.hero-photo,.float-ask,.float-done,.hero-grid>div:first-child{transform:none!important;translate:none!important}
+  .chat,.tech,.confirm-card,.modal{transform:none!important}
+  #scrollProgress{display:none}
+}
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -1092,6 +1200,83 @@ document.getElementById("resetChat").addEventListener("click", function(){
 });
 
 setBiz("cafe", true);
+})();
+</script>
+
+<script>
+/* 3D scroll-driven enhancement — visual only, no demo/planner logic */
+(function(){
+"use strict";
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var root = document.documentElement;
+
+/* scroll progress + parallax vars (rAF-throttled) */
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    var y = window.scrollY || 0;
+    var max = Math.max(1, document.body.scrollHeight - window.innerHeight);
+    root.style.setProperty("--sp", Math.min(1, y/max).toFixed(4));
+    if(!reduced) root.style.setProperty("--sy", Math.min(y,1400).toFixed(1));
+    var nav=document.querySelector(".nav");
+    if(nav) nav.classList.toggle("scrolled", y>24);
+    ticking=false;
+  });
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+window.addEventListener("resize", onScroll);
+onScroll();
+
+/* reveal on scroll with stagger */
+var targets=[];
+document.querySelectorAll(".section-head,.biz,.step,.file,.demo-panel,.chat,.tech,#assistant,#assistant details,.strip-in span")
+  .forEach(function(el,i){ targets.push(el); });
+if(!reduced && "IntersectionObserver" in window){
+  targets.forEach(function(el){
+    el.classList.add("reveal");
+    if(el.classList.contains("demo-panel")) el.classList.add("reveal-l");
+    if(el.classList.contains("chat")) el.classList.add("reveal-r");
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.transitionDelay = Math.min(sibs,4)*90 + "ms";
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  targets.forEach(function(el){ io.observe(el); });
+  /* safety: never leave content hidden */
+  setTimeout(function(){ targets.forEach(function(el){ el.classList.add("in"); }); }, 4000);
+}
+
+/* 3D tilt + glare (fine pointers only; touch-safe) */
+if(!reduced && window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".biz,.step,.file,.hero-visual").forEach(function(card){
+    card.classList.add("tilt");
+    var raf=null;
+    card.addEventListener("pointermove", function(ev){
+      if(ev.pointerType && ev.pointerType!=="mouse" && ev.pointerType!=="pen") return;
+      var r=card.getBoundingClientRect();
+      var px=(ev.clientX-r.left)/r.width, py=(ev.clientY-r.top)/r.height;
+      if(raf) cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        card.classList.add("tilting");
+        card.style.setProperty("--mx",(px*100).toFixed(1)+"%");
+        card.style.setProperty("--my",(py*100).toFixed(1)+"%");
+        var max = card.classList.contains("hero-visual") ? 5 : 8;
+        card.style.transform="perspective(1100px) rotateX("+((0.5-py)*max).toFixed(2)+"deg) rotateY("+((px-0.5)*max).toFixed(2)+"deg) translateY(-6px) scale(1.015)";
+      });
+    });
+    card.addEventListener("pointerleave", function(){
+      if(raf) cancelAnimationFrame(raf);
+      card.classList.remove("tilting");
+      card.style.transition="transform .7s cubic-bezier(.16,.84,.24,1)";
+      card.style.transform="";
+      setTimeout(function(){ card.style.transition=""; },720);
+    });
+  });
+}
 })();
 </script>
 <script type="module" src="./runtime.js"></script>
