@@ -1,1 +1,116 @@
-{"businesses":[{"area":"Mohali (sample)","id":"salon","name":"Glow Studio Salon","services":[{"minutes":45,"name":"Haircut","price_inr":399},{"minutes":20,"name":"Beard trim","price_inr":199}],"slots":[{"available":false,"day":"Saturday","time":"17:00"},{"available":true,"day":"Saturday","time":"17:45"},{"available":true,"day":"Saturday","time":"18:30"}],"type":"salon"},{"area":"District One, Mohali (sample)","id":"restaurant","name":"THE AVENRY (sample concept)","services":[{"minutes":90,"name":"Veg dinner for 4","price_inr":1800},{"minutes":60,"name":"Table for 2","price_inr":900}],"slots":[{"available":true,"day":"Saturday","time":"20:00"},{"available":true,"day":"Saturday","time":"20:30"},{"available":false,"day":"Saturday","time":"21:00"}],"type":"restaurant"},{"area":"Mohali (sample)","id":"gym","name":"Powerhouse Gym (sample concept)","services":[{"minutes":60,"name":"Free trial session","price_inr":0},{"minutes":0,"name":"Monthly plan","price_inr":1499}],"slots":[{"available":true,"day":"Sunday","time":"08:00"},{"available":true,"day":"Sunday","time":"09:00"},{"available":false,"day":"Sunday","time":"10:00"}],"type":"gym"}],"note":"Sample demo businesses only. Prices and slots are demo data for the hackathon, not real shop offers."}
+{
+  "note": "Sample demo businesses only. Prices and slots are demo data for the hackathon, not real shop offers.",
+  "hero_demo": {
+    "request": "Plan my Saturday — haircut around 5, veg dinner for 4 at 8 within Rs 2,000, gym trial Sunday morning; if anything is full, adjust the other timings.",
+    "clash": "Salon Saturday 17:00 is full, so haircut moves to 17:45-18:30; dinner stays 20:00 within budget; gym trial Sunday 08:00.",
+    "dinner_budget_inr": 2000,
+    "dinner_estimate_inr": 1800
+  },
+  "businesses": [
+    {
+      "id": "salon",
+      "name": "Glow Studio Salon",
+      "type": "salon",
+      "area": "Model Town (sample)",
+      "services": [
+        {
+          "name": "Haircut",
+          "price_inr": 399,
+          "minutes": 45
+        },
+        {
+          "name": "Beard trim",
+          "price_inr": 199,
+          "minutes": 20
+        }
+      ],
+      "slots": [
+        {
+          "day": "Saturday",
+          "time": "17:00",
+          "available": false
+        },
+        {
+          "day": "Saturday",
+          "time": "17:45",
+          "available": true
+        },
+        {
+          "day": "Saturday",
+          "time": "18:30",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "restaurant",
+      "name": "The Corner Café",
+      "type": "restaurant",
+      "area": "Sector 17 (sample)",
+      "services": [
+        {
+          "name": "Veg dinner for 4",
+          "price_inr": 1800,
+          "minutes": 90
+        },
+        {
+          "name": "Table for 2",
+          "price_inr": 900,
+          "minutes": 60
+        }
+      ],
+      "slots": [
+        {
+          "day": "Saturday",
+          "time": "20:00",
+          "available": true
+        },
+        {
+          "day": "Saturday",
+          "time": "20:30",
+          "available": true
+        },
+        {
+          "day": "Saturday",
+          "time": "21:00",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "PulseFit Gym",
+      "type": "gym",
+      "area": "Phase 7 (sample)",
+      "services": [
+        {
+          "name": "Free trial session",
+          "price_inr": 0,
+          "minutes": 60
+        },
+        {
+          "name": "Monthly plan",
+          "price_inr": 1499,
+          "minutes": 0
+        }
+      ],
+      "slots": [
+        {
+          "day": "Sunday",
+          "time": "08:00",
+          "available": true
+        },
+        {
+          "day": "Sunday",
+          "time": "09:00",
+          "available": true
+        },
+        {
+          "day": "Sunday",
+          "time": "10:00",
+          "available": false
+        }
+      ]
+    }
+  ]
+}
