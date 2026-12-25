@@ -246,8 +246,18 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:56px 0
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .js-reveal .reveal{opacity:1;transform:none}}
+
+/* Exact user-chosen emojis in soft minimal tiles */
+.emo{--ic:38px;width:var(--ic);height:var(--ic);flex:none;display:inline-grid;place-items:center;border-radius:calc(var(--ic)*.28);background:#f4f1e9;border:1px solid var(--line);vertical-align:middle;line-height:1;font-size:calc(var(--ic)*.68);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emo.xs{--ic:20px;border-radius:6px;font-size:14px;background:transparent;border:0}
+.emo.sm{--ic:28px;font-size:19px}
+.emo.lg{--ic:46px;font-size:32px}
+.emo.ic-cafe{background:#fdf0e2}.emo.ic-salon{background:#fdeaf3}.emo.ic-gym{background:#e7f6ec}
+.emo.ic-planner{background:#eceafd}.emo.ic-network{background:#e6f5f2}.emo.ic-bolt{background:#fff6d6}.emo.ic-id{background:#e6f2fd}
+.plan-name{display:inline-flex;align-items:center;gap:8px}
+.confirm-card h4{display:flex;align-items:center;gap:8px}
 </style>
-<!-- AgentReady Local UI v7: minimal + iOS-style SVG icon tiles (no emoji, no Apple assets) -->
+<!-- AgentReady Local UI v8: minimal + user-chosen emojis ☕️ ✂️ 🏋️‍♂️ 🕰️ 🕸️ 🧠 ⚡️ 🪪 -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -349,7 +359,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>The Corner Café</h3>
-          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>10 AM – 11 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Sector 17 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.6</span></div>
+          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>10 AM – 11 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Sector 17 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.6</span></div>
           <ul class="biz-list">
             <li><span>Table for 2–8 guests</span><b>Free booking</b></li>
             <li><span>Weekend brunch</span><b>₹499 / person</b></li>
@@ -368,7 +378,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>Glow Studio Salon</h3>
-          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>10 AM – 8 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Model Town (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.8</span></div>
+          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>10 AM – 8 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Model Town (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.8</span></div>
           <ul class="biz-list">
             <li><span>Haircut + styling</span><b>₹399</b></li>
             <li><span>Beard trim</span><b>₹149</b></li>
@@ -387,7 +397,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="biz-body">
           <h3>PulseFit Gym</h3>
-          <div class="biz-meta"><span><span class="ios-ic ic-clock xs" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>6 AM – 10 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Phase 7 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.7</span></div>
+          <div class="biz-meta"><span><span class="emo ic-clock xs" aria-hidden="true">🕰️</span>6 AM – 10 PM</span><span><span class="ios-ic ic-pin xs" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>Phase 7 (sample)</span><span><span class="ios-ic ic-star xs" aria-hidden="true"><svg><use href="#i-star"/></svg></span>4.7</span></div>
           <ul class="biz-list">
             <li><span>1-day trial</span><b>Free</b></li>
             <li><span>Monthly membership</span><b>₹1,499</b></li>
@@ -427,9 +437,9 @@ html{scroll-behavior:auto}
 
         <p class="pick-label">Or a single booking · choose a business</p>
         <div class="seg" role="group" aria-label="Choose a business">
-          <button data-biz="cafe" aria-pressed="true"><span class="ios-ic ic-cafe sm" aria-hidden="true"><svg><use href="#i-cafe"/></svg></span>Café</button>
-          <button data-biz="salon" aria-pressed="false"><span class="ios-ic ic-salon sm" aria-hidden="true"><svg><use href="#i-salon"/></svg></span>Salon</button>
-          <button data-biz="gym" aria-pressed="false"><span class="ios-ic ic-gym sm" aria-hidden="true"><svg><use href="#i-gym"/></svg></span>Gym</button>
+          <button data-biz="cafe" aria-pressed="true"><span class="emo ic-cafe sm" aria-hidden="true">☕️</span>Café</button>
+          <button data-biz="salon" aria-pressed="false"><span class="emo ic-salon sm" aria-hidden="true">✂️</span>Salon</button>
+          <button data-biz="gym" aria-pressed="false"><span class="emo ic-gym sm" aria-hidden="true">🏋️‍♂️</span>Gym</button>
         </div>
 
         <p class="pick-label">Pick a request</p>
@@ -450,7 +460,7 @@ html{scroll-behavior:auto}
         <div class="chat-head">
           <span class="avatar ios-ic ic-person" aria-hidden="true"><svg><use href="#i-person"/></svg></span>
           <span class="inline-ic" aria-hidden="true"><svg><use href="#i-swap"/></svg></span>
-          <span class="avatar ios-ic ic-cafe" id="shopAvatar" aria-hidden="true"><svg><use href="#i-cafe"/></svg></span>
+          <span class="avatar emo ic-cafe" id="shopAvatar" aria-hidden="true">☕️</span>
           <div>
             <div class="names" id="chatTitle">Customer agent ↔ Café agent</div>
             <div class="sub" id="chatSub">agent-manifest.json · discovered</div>
@@ -474,7 +484,7 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <div class="planner-card">
       <div class="planner-head">
-        <p class="eyebrow">Ask the planner</p>
+        <p class="eyebrow"><span aria-hidden="true">🧠</span> Ask the planner</p>
         <h2>Ask the planner. <em>It talks to shops.</em></h2>
         <p>This page runs the published agent network in your browser. Bring your own
         LLM key — it is sent only to the model provider you choose, never stored in this site.</p>
@@ -538,19 +548,19 @@ html{scroll-behavior:auto}
         and a browser runtime, so other agents can discover, trust and transact with it.</p>
       <div class="files">
         <div class="file">
-          <span class="file-ic"><span class="ios-ic ic-id lg" aria-hidden="true"><svg><use href="#i-id"/></svg></span></span>
+          <span class="file-ic"><span class="emo ic-id lg" aria-hidden="true">🪪</span></span>
           <div><code>agent-manifest.json</code><p>Identity, capabilities and permissions of each shop's agent.</p></div>
         </div>
         <div class="file">
-          <span class="file-ic"><span class="ios-ic ic-network lg" aria-hidden="true"><svg><use href="#i-network"/></svg></span></span>
+          <span class="file-ic"><span class="emo ic-network lg" aria-hidden="true">🕸️</span></span>
           <div><code>agent-network.json</code><p>How the café, salon and gym agents find and refer to each other.</p></div>
         </div>
         <div class="file">
-          <span class="file-ic"><span class="ios-ic ic-bolt lg" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span></span>
+          <span class="file-ic"><span class="emo ic-bolt lg" aria-hidden="true">⚡️</span></span>
           <div><code>actions.json</code><p>Callable actions like <span style="font-family:'JetBrains Mono',monospace">book_table</span> with inputs, outputs and consent rules.</p></div>
         </div>
         <div class="file">
-          <span class="file-ic"><span class="ios-ic ic-chip lg" aria-hidden="true"><svg><use href="#i-chip"/></svg></span></span>
+          <span class="file-ic"><span class="emo ic-bolt lg" aria-hidden="true">⚡️</span></span>
           <div><code>runtime.js</code><p>The in-browser agent runtime that answers, checks slots and books — open source.</p></div>
         </div>
       </div>
@@ -678,12 +688,14 @@ function showTyping(side, who){
 }
 
 
+var EMOJI = {cafe:"☕️", salon:"✂️", gym:"🏋️‍♂️", planner:"🧠", clock:"🕰️", network:"🕸️", bolt:"⚡️", id:"🪪"};
 function setShopIcon(key){
   var el = document.getElementById("shopAvatar");
-  el.className = "avatar ios-ic ic-" + key;
-  el.innerHTML = '<svg aria-hidden="true"><use href="#i-' + key + '"/></svg>';
+  el.className = "avatar emo ic-" + key;
+  el.textContent = EMOJI[key] || "🧠";
 }
 function tileHTML(key){
+  if (EMOJI[key]) return '<span class="emo ic-' + key + ' sm" aria-hidden="true">' + EMOJI[key] + '</span>';
   return '<span class="ios-ic ic-' + key + ' sm" aria-hidden="true"><svg><use href="#i-' + key + '"/></svg></span>';
 }
 

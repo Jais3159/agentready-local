@@ -1,48 +1,34 @@
-# UI v7 — iOS-style icons (minimal UI approved, emoji fix)
+# Step 4i — Exact user-chosen emojis
 
-Teammate feedback: minimal UI approved ("haan ab theek hai"); only fix
-was emojis — "jo emojis hai na voh theek kr, ios vale use krle"
-(fix the emojis, use iOS ones).
+User asked to use these exact emojis: ☕️ ✂️ 🏋️‍♂️ 🕰️ 🕸️ 🧠 ⚡️ 🪪
+(emoji presentation selectors preserved as given, e.g. ☕️ = U+2615 U+FE0F,
+🏋️‍♂️ = U+1F3CB U+FE0F U+200D U+2642 U+FE0F).
 
-Parent: upload `index.html` + `CHANGES.md` to
-`Jais3159/agentready-local`, then open
-`https://jais3159.github.io/agentready-local/?v=7` to bypass cache
-and send that link to the team.
+## Mapping
+- ☕️ café — demo business selector, chat shop avatar, Saturday-plan confirmation row
+- ✂️ salon — demo business selector, chat shop avatar, plan confirmation row
+- 🏋️‍♂️ gym — demo business selector, chat shop avatar, plan confirmation row
+- 🕰️ time/hours — opening-hours meta on all 3 business cards
+- 🕸️ network/web — `agent-network.json` file card
+- 🧠 planner/AI — planner chat avatar during Saturday plan + "Ask the planner" eyebrow
+- ⚡️ runtime/actions — `actions.json` and `runtime.js` file cards
+- 🪪 manifest/identity — `agent-manifest.json` file card
 
-## What changed (index.html only)
-- Every emoji replaced with a clean inline-SVG icon in a rounded
-  squircle tile with an iOS-app-icon-style gradient and white glyph
-  (SF-Symbols-like line icons drawn by hand — no Apple emoji assets
-  hotlinked or copied, so it looks identical on Android/Windows too).
-- Café = orange coffee cup, Salon = pink scissors, Gym = green
-  dumbbell, Planner = indigo sparkles, You = blue person.
-- Business meta: indigo clock, red location pin, amber star tiles.
-- Demo: segmented Café/Salon/Gym buttons, chat avatars, swap icon,
-  reset icon, plan/consent rows, and confirmation cards all use the
-  same tile system (consistent 20/28/38/46px sizes, aligned).
-- Planner settings gets a grey gear tile; tech file cards get
-  ID-card / network / bolt / chip tiles; consent shield and hero
-  chat/check marks are squircle tiles too.
-- Remaining non-ASCII is only typography: — · é ₹ → ↔ … “ ” –
-  (zero emoji characters left in the file).
-
-## Preserved
-Minimal design, Saturday-plan demo (5 PM clash → 5:45 PM,
-₹1,800/₹2,000 budget, "Allow all 3 bookings?" consent, 3 booking
-IDs), single bookings, cancel path, Ask-the-planner BYOK chat with
-`data-agent-check` key/key-save/input/send, agent-manifest link,
-runtime.js / site-actions.js / all JSON unchanged (diff vs step4g:
-only `index.html` + this file), team footer, sample labelling,
-no Muse/Jolly/Meta branding, smooth scrolling untouched.
+Emojis sit in soft tinted minimal tiles (`.emo`, consistent 20/28/38/46px sizes,
+Apple Color Emoji first in font stack so iOS renders its native style).
+Other small icons (pin, star, person, chat, check, gear, shield, swap, reset, logo)
+remain clean SVG. Minimal design, smooth scrolling, demo/planner/consent unchanged.
 
 ## Tests
 - JSON valid: manifest, network, links, businesses.
 - `node --check`: runtime.js, site-actions.js, both inline scripts.
-- jsdom drive (16/16 PASS): planner marks + manifest present, 22
-  icon tiles, café→planner→salon avatar tiles switch correctly,
-  plan preset → clash + budget → consent (tiles in rows) → Allow →
-  "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs + check
-  tile; single salon preset → consent → Cancel → nothing booked.
-- Emoji scan: zero emoji-range characters; branding grep clean.
-- Caveat: no headless browser here, so phone visual not
-  screenshot-verified — eyeball after upload with `?v=7`.
+- jsdom drive: selector emojis ☕️/✂️/🏋️‍♂️, hours 🕰️×3, file cards 🪪/🕸️/⚡️/⚡️,
+  salon/gym avatar switching ✂️/🏋️‍♂️, planner avatar 🧠 during plan,
+  plan preset → clash ("5:00 PM is full") + ₹1,800 budget → "Allow all 3 bookings?"
+  consent → Allow → "Saturday plan confirmed" with ARL-SALON/CAFE/GYM IDs and
+  ✂️/☕️/🏋️‍♂️ plan rows. Planner marks key/key-save/input/send + manifest link present.
+- Branding grep clean (data URIs stripped).
+- Caveat: no headless browser here; phone visual not screenshot-verified.
+
+Upload `index.html` + `CHANGES.md` to `Jais3159/agentready-local`, then open
+https://jais3159.github.io/agentready-local/?v=8 to bypass cache.
