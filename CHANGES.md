@@ -1,3 +1,7 @@
+# Team update — 4th teammate added
+
+Added Divyansh Jindal as fourth teammate to the site footer team list, README, LICENSE, and DEVPOST-FINAL. Minimal UI, emojis, Saturday demo, BYOK planner and agent files unchanged.
+
 # Final — submission-ready polish (UI locked, no redesign)
 
 Minimal approved design and emojis unchanged. Fixes: prices/services consistent

@@ -23,7 +23,7 @@ responsive-design
   with the real planner agent. Keys stay in the tab and go only to your provider.
 - **Sample data:** businesses/prices/slots are illustrative; bookings are
   generated in-browser. No real booking/payment.
-- **Team:** Jashan Kumar, Mannat Verma, Mannatpreet Kaur — Chitkara University.
+- **Team:** Jashan Kumar, Mannat Verma, Mannatpreet Kaur, Divyansh Jindal — Chitkara University.
 - **Live until:** site stays up through judging (18 Jan 2027).
 
 ## Submission checklist

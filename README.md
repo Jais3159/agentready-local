@@ -8,7 +8,7 @@ and make bookings, after human consent. No forms, no phone calls, no waiting.
 - **Live site:** https://jais3159.github.io/agentready-local/
 - **Repo:** https://github.com/Jais3159/agentready-local
 - **Built for:** Open Agentic Web Challenge (Devpost) — submission deadline 11 Jan 2027, 9:30 PM IST
-- **Team:** Jashan Kumar, Mannat Verma, Mannatpreet Kaur — Chitkara University
+- **Team:** Jashan Kumar, Mannat Verma, Mannatpreet Kaur, Divyansh Jindal — Chitkara University
 - **Licence:** MIT (see `LICENSE`)
 
 > All businesses, prices, slots and booking IDs are sample demo data. Nothing
